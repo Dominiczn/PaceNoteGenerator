@@ -35,13 +35,13 @@
                 </TextBlock>
             </Viewbox>
 
-            <Border x:Name="hazardCard"
+            <Border x:Name="BrdHazardCard"
                     Grid.Column="1"
                     HorizontalAlignment="Center" VerticalAlignment="Center"
                     Background="#3a3a3e" CornerRadius="12"
                     Padding="40,20"
                     Visibility="Collapsed">
-                <TextBlock x:Name="hazardCardText"
+                <TextBlock x:Name="TxtHazardCard"
                            Foreground="#9da0a4"
                            FontFamily="Segoe UI" FontSize="60"/>
             </Border>
@@ -52,18 +52,18 @@
         <!--This is where all the pacenotes are displayed, grid column 2 is the middle-->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="14*"/>
                 <ColumnDefinition Width="21*"/>
-                <ColumnDefinition Width="28*"/>
+                <ColumnDefinition Width="30*"/>
                 <ColumnDefinition Width="21*"/>
-                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="14*"/>
             </Grid.ColumnDefinitions>
 
-            <local:PacenoteCard Grid.Column="0" x:Name="FarLeftPacenote" Margin="15" Opacity="0.5"/>
-            <local:PacenoteCard Grid.Column="1" x:Name="MiddleLeftPacenote" Margin="15" Opacity=".7"/>
-            <local:PacenoteCard Grid.Column="2" x:Name="MiddlePacenote" Margin="15"/>
-            <local:PacenoteCard Grid.Column="3" x:Name="MiddleRightPacenote" Margin="15" Opacity="0.7"/>
-            <local:PacenoteCard Grid.Column="4" x:Name="FarRightPacenote" Margin="15" Opacity="0.5"/>
+            <local:PacenoteCard Grid.Column="0" x:Name="FarLeftPacenote" Margin="15" Opacity="0.5" VerticalAlignment="Center"/>
+            <local:PacenoteCard Grid.Column="1" x:Name="MiddleLeftPacenote" Margin="15" Opacity=".7" VerticalAlignment="Center"/>
+            <local:PacenoteCard Grid.Column="2" x:Name="MiddlePacenote" Margin="15" VerticalAlignment="Center"/>
+            <local:PacenoteCard Grid.Column="3" x:Name="MiddleRightPacenote" Margin="15" Opacity="0.7" VerticalAlignment="Center"/>
+            <local:PacenoteCard Grid.Column="4" x:Name="FarRightPacenote" Margin="15" Opacity="0.5" VerticalAlignment="Center"/>
         </Grid>
 
         <!--This is a progress bar and Timer-->

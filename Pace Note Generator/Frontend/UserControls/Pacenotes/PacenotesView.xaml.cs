@@ -52,8 +52,8 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
 
         private void ShowHazardCard(string hazard)
         {
-            hazardCardText.Text = hazard;
-            hazardCard.Visibility = Visibility.Visible;
+            TxtHazardCard.Text = hazard;
+            BrdHazardCard.Visibility = Visibility.Visible;
 
             hazardTimer.Stop();
             hazardTimer.Start();
@@ -61,7 +61,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
 
         private void HazardTimer_Tick(object? sender, EventArgs e)
         {
-            hazardCard.Visibility = Visibility.Collapsed;
+            BrdHazardCard.Visibility = Visibility.Collapsed;
             hazardTimer.Stop();
         }
 
