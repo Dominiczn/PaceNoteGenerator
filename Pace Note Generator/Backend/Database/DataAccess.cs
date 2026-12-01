@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS ""PacenoteHazard"" (
 CREATE TABLE IF NOT EXISTS ""Stage"" (
 	""StageId""	INTEGER,
 	""Name""	TEXT UNIQUE,
+	""Description"" TEXT NOT NULL,
 	""Distance""	INTEGER,
 	PRIMARY KEY(""StageId"")
 );
@@ -62,7 +63,7 @@ CREATE TABLE IF NOT EXISTS ""Stage"" (
             }
         }
 
-		public static void AddStage(string name, int distance)
+		public static void AddStage(string name, string description, int distance)
 		{
 			using (var db = new SqliteConnection($"Filename={dbpath}"))
 			{
@@ -70,8 +71,9 @@ CREATE TABLE IF NOT EXISTS ""Stage"" (
 
 				var insertCommand = new SqliteCommand();
 				insertCommand.Connection = db;
-				insertCommand.CommandText = "INSERT INTO Stage VALUES (NULL, @Name, @Distance);";
+				insertCommand.CommandText = "INSERT INTO Stage VALUES (NULL, @Name, @Description, @Distance);";
 				insertCommand.Parameters.AddWithValue("@Name", name);
+				insertCommand.Parameters.AddWithValue("@Description", description);
 				insertCommand.Parameters.AddWithValue("@Distance", distance);
 
 				insertCommand.ExecuteReader();
@@ -126,7 +128,7 @@ CREATE TABLE IF NOT EXISTS ""Stage"" (
 			using (var db = new SqliteConnection($"Filename={dbpath}"))
 			{
 				db.Open();
-				var selectCommand = new SqliteCommand("SELECT StageId, Name, Distance FROM Stage ORDER BY StageId", db);
+				var selectCommand = new SqliteCommand("SELECT StageId, Name, Description, Distance FROM Stage ORDER BY StageId", db);
 
 				SqliteDataReader query = selectCommand.ExecuteReader();
 
@@ -136,7 +138,8 @@ CREATE TABLE IF NOT EXISTS ""Stage"" (
 					{
 						StageId = query.GetInt32(0),
 						Name = query.GetString(1),
-						Distance = query.GetInt32(2),
+						Description = query.GetString(2),
+						Distance = query.GetInt32(3),
 					});
 				}
 
