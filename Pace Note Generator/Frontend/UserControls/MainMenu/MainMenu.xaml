@@ -35,7 +35,7 @@
                         Background="#E2001A" 
                         Width ="150" Margin="5" 
                         Style="{StaticResource LowerBorderOpacity}">
-                    <Button Name="BtnNewStage"
+                    <Button x:Name="BtnNewStage"
                     Content="New Stage" 
                     Height="50" Width="150" 
                     Background="Transparent" Foreground="White"
@@ -52,7 +52,7 @@
                         BorderThickness="1" BorderBrush="#FEFBFB" Background="#141414" 
                         Width ="150" Margin="5" 
                         Style="{StaticResource LowerBorderOpacity}">
-                    <Button Name="BtnOpenStage"
+                    <Button x:Name="BtnOpenStage"
                     Content="Open Stage" 
                     Height="50" Width="150" 
                     Background="Transparent" Foreground="White"
@@ -64,7 +64,7 @@
                 </Border>
 
                 <!--Exit Button-->
-                <Button Name="BtnExit"
+                <Button x:Name="BtnExit"
                 Grid.Row="3"
                 Content="Exit"
                 Width ="30"

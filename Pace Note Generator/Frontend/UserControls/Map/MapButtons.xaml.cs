@@ -8,12 +8,21 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
         public MapButtons()
         {
             InitializeComponent();
+            SetGenerateEnabled(false);
         }
 
         public event EventHandler? CheckpointAdded;
         public event EventHandler? CheckpointRemoved;
         public event EventHandler? CalculateRoute;
         public event EventHandler? GeneratePacenotes;
+
+        public void SetGenerateEnabled(bool enabled)
+        {
+            BtnGeneratePacenotes.IsEnabled = enabled;
+
+            if (enabled ) { BrdGeneratePacenotes.ClearValue(OpacityProperty); }
+            else { BrdGeneratePacenotes.Opacity = 0.4; }
+        }
 
         private void BtnAddCheckpoint_Click(object sender, RoutedEventArgs e)
         {

@@ -112,6 +112,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
                 
             }
 
+            MapButtonsPanel.SetGenerateEnabled(true);
         }
 
         private void ClearRoute()
@@ -122,6 +123,8 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
             }
 
             nodes.Clear();
+
+            MapButtonsPanel.SetGenerateEnabled(false);
         }
 
         private void RemoveMarker_Checkpoint(object? sender, EventArgs e)

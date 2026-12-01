@@ -28,7 +28,14 @@ namespace Pace_Note_Generator
 
         private void MainMenu_OpenStageRequested(object? sender, EventArgs e)
         {
-            MainContent.Content = new StageList();
+            StageList stageList = new StageList();
+            stageList.OpenStageRequested += StageList_OpenStageRequested;
+            MainContent.Content = stageList;
+        }
+
+        private void StageList_OpenStageRequested(object? sender, int stageId)
+        {
+            MainContent.Content = new PacenotesView(DataAccess.GetPacenotes(stageId));
         }
     }
 } 

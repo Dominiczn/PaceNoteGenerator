@@ -27,7 +27,7 @@
                             BorderThickness="1" BorderBrush="#FEFBFB" Background="#141414" 
                             Width="75" Margin="5" 
                             Style="{StaticResource LowerBorderOpacity}">
-                        <Button Name="BtnAddCheckpoint"
+                        <Button x:Name="BtnAddCheckpoint"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Padding="0,-14,0,14"
@@ -48,7 +48,7 @@
                             BorderThickness="1" BorderBrush="#FEFBFB" Background="#141414" 
                             Width="75" Margin="5" 
                             Style="{StaticResource LowerBorderOpacity}">
-                        <Button Name="BtnRemoveCheckpoint"
+                        <Button x:Name="BtnRemoveCheckpoint"
                                 HorizontalAlignment="Center"
                                 Padding="0,-14,0,14"
                                 Content="-" 
@@ -68,7 +68,7 @@
                         Background="#C9283B" 
                         Width ="150" Margin="5" 
                         Style="{StaticResource LowerBorderOpacity}">
-                    <Button Name="BtnCalculateRoute"
+                    <Button x:Name="BtnCalculateRoute"
                             Content="Calculate Route" 
                             Height="50" Width="150" 
                             Background="Transparent" Foreground="White"
@@ -80,12 +80,13 @@
                 </Border>
 
                 <!--Generate Pacenotes button-->
-                <Border Grid.Row="2" 
+                <Border x:Name="BrdGeneratePacenotes"
+                        Grid.Row="2"
                         CornerRadius="20" 
                         Background="#E2001A" 
                         Width ="150" Margin="5" 
                         Style="{StaticResource LowerBorderOpacity}">
-                    <Button Name="BtnGeneratePacenotes"
+                    <Button x:Name="BtnGeneratePacenotes"
                             Content="Generate Pacenotes" 
                             Height="50" Width="150" 
                             Background="Transparent" Foreground="White"
@@ -93,7 +94,7 @@
                             FontFamily="Segoe UI"
                             FontSize="15"
                             Style="{StaticResource NoBlueButton}"
-                            Opacity="0.6"
+                            IsEnabled="False"
                             Click="BtnGeneratePacenotes_Click"/>
                 </Border>
             </Grid>
