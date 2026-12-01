@@ -43,6 +43,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
 
         private void DisplayCornerModifier(Pacenote pacenote)
         {
+            DisplayHazards(pacenote);
             DisplayTightensWidens(pacenote);
             DisplayLong(pacenote);
         }
@@ -67,6 +68,16 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
             if (pacenote.IsLong) { BrdModifierLong.Visibility = Visibility.Visible; }
 
             else { BrdModifierLong.Visibility = Visibility.Hidden; }
+        }
+
+        private void DisplayHazards(Pacenote pacenote)
+        {
+            if (pacenote.Hazards.Count > 0)
+            {
+                TxtHazard.Text = pacenote.Hazards[0];
+                BrdHazard.Visibility = Visibility.Visible;
+            }
+            else { BrdHazard.Visibility = Visibility.Hidden; }
         }
     }
 }

@@ -21,10 +21,10 @@
                     <ColumnDefinition Width="15*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border x:Name="BrdHazard" Grid.Column="0" Margin="5,5,5,20"
+                <Border x:Name="BrdHazard" Grid.Column="0" Margin="5,5,5,20" HorizontalAlignment="Right"
                                 Background="#3a3a3e" CornerRadius="12">
                     <TextBlock x:Name="TxtHazard"
-                               Text="WWWWWW" Foreground="#9da0a4"
+                               Text="" Foreground="#9da0a4"
                                FontFamily="Segoe UI" FontSize="80"
                                HorizontalAlignment="Center"/>
                 </Border>
