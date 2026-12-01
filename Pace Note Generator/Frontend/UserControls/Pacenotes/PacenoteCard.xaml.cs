@@ -15,23 +15,58 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
 
         public void DisplayPacenote(Pacenote pacenote)
         {
-            if (pacenote.Direction == Direction.Straight)
+            if (pacenote.Direction == Direction.Straight) { DisplayStraightPacenote(pacenote); }
+            else { DisplayCornerPacenote(pacenote); }
+
+            DisplayCornerModifier(pacenote);
+        }
+
+        private void DisplayStraightPacenote(Pacenote pacenote)
+        {
+            TxtStraight.FontSize = pacenote.StraightLength >= 100 ? 400 : 500;
+
+            TxtStraight.Text = $"{pacenote.StraightLength}";
+
+            ImgCorner.Visibility = Visibility.Hidden;
+            TxtStraight.Visibility = Visibility.Visible;
+            ImgStraightBorder.Visibility = Visibility.Visible;
+        }
+
+        private void DisplayCornerPacenote(Pacenote pacenote)
+        {
+            ImgCorner.Source = new BitmapImage(new Uri($"/Frontend/UserControls/Images/{pacenote.CornerSeverity}{pacenote.Direction}.png", UriKind.Relative));
+
+            ImgStraightBorder.Visibility = Visibility.Hidden;
+            TxtStraight.Visibility = Visibility.Hidden;
+            ImgCorner.Visibility = Visibility.Visible;
+        }
+
+        private void DisplayCornerModifier(Pacenote pacenote)
+        {
+            DisplayTightensWidens(pacenote);
+            DisplayLong(pacenote);
+        }
+
+        private void DisplayTightensWidens(Pacenote pacenote)
+        {
+            if (pacenote.Tightens || pacenote.Widens)
             {
-                ImgCorner.Visibility = Visibility.Hidden;
-                TxtStraight.Visibility = Visibility.Visible;
-                ImgStraightBorder.Visibility = Visibility.Visible;
+                TxtModifierTW.Text = pacenote.Tightens ? "T" : "W";
 
-                TxtStraight.FontSize = pacenote.StraightLength >= 100 ? 400 : 500;
-
-                TxtStraight.Text = $"{pacenote.StraightLength}";
+                BrdModifierTW.Visibility = Visibility.Visible;
             }
+
             else
             {
-                ImgStraightBorder.Visibility = Visibility.Hidden;
-                TxtStraight.Visibility = Visibility.Hidden;
-                ImgCorner.Visibility = Visibility.Visible;
-                ImgCorner.Source = new BitmapImage(new Uri($"/Frontend/UserControls/Images/{pacenote.CornerSeverity}{pacenote.Direction}.png", UriKind.Relative));
+                BrdModifierTW.Visibility = Visibility.Hidden;
             }
+        }
+
+        private void DisplayLong(Pacenote pacenote)
+        {
+            if (pacenote.IsLong) { BrdModifierLong.Visibility = Visibility.Visible; }
+
+            else { BrdModifierLong.Visibility = Visibility.Hidden; }
         }
     }
 }

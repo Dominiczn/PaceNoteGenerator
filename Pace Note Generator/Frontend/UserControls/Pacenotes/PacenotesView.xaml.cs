@@ -28,7 +28,6 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
             {Key.D8, "Tarmac" },
             {Key.D9, "Cut" },
             {Key.D0, "Dont Cut" },
-            {Key.Back, "Unconfirmed" },
         };
 
         public PacenotesView(List<Pacenote> pacenotes)
@@ -103,7 +102,6 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
                     currentIndex++;
                     UpdateDisplay();
                 }
-                e.Handled = true;
             }
 
             else if (e.Key == Key.Left)
@@ -113,7 +111,6 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
                     currentIndex--;
                     UpdateDisplay();
                 }
-                e.Handled = true;
             }
 
             else if (e.Key == Key.Space)
@@ -128,8 +125,6 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
                     stopwatch.Start();
                     dispatcherTimer.Start();
                 }
-
-                e.Handled = true;
             }
 
             else if (hazardKeys.ContainsKey(e.Key))
@@ -138,9 +133,9 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
                 ShowHazardCard(hazardKeys[e.Key]);
 
                 DataAccess.AddHazard(hazard, pacenotes[currentIndex].PacenoteId);
-
-                e.Handled = true;
             }
+
+            e.Handled = true;
         }
     }
 }

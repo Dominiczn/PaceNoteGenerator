@@ -8,21 +8,43 @@
              d:DesignHeight="850" d:DesignWidth="700">
 
     <Viewbox>
-        <Grid>
+        <Grid Width="700" Height="850">
             <Grid.RowDefinitions>
-                <RowDefinition Height="15*"/>
-                <RowDefinition Height="70*"/>
+                <RowDefinition Height="150"/>
+                <RowDefinition Height="700"/>
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="85*"/>
+                    <ColumnDefinition Width="70*"/>
+                    <ColumnDefinition Width="15*"/>
                     <ColumnDefinition Width="15*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border x:Name="Brd" Grid.Column="1">
-                    <TextBlock Text="T" Foreground="Blue"
-                        FontSize="100"/>
+                <Border x:Name="BrdHazard" Grid.Column="0" Margin="5,5,5,20"
+                                Background="#3a3a3e" CornerRadius="12">
+                    <TextBlock x:Name="TxtHazard"
+                               Text="WWWWWW" Foreground="#9da0a4"
+                               FontFamily="Segoe UI" FontSize="80"
+                               HorizontalAlignment="Center"/>
+                </Border>
+
+                <!--This shows whether a corner tightens or widends with a T or a W-->
+                <Border x:Name="BrdModifierTW" Grid.Column="2" Margin="5,5,5,20"
+                        Background="#3a3a3e" CornerRadius="12">
+                    <TextBlock x:Name="TxtModifierTW" Text="W"
+                               Foreground="#9da0a4"
+                               FontFamily="Segoe UI" FontSize="80"
+                               HorizontalAlignment="Center"/>
+                </Border>
+
+                <!--This shows whether a corner is long with L-->
+                <Border x:Name="BrdModifierLong" Grid.Column="1" Margin="5,5,5,20"
+                        Background="#3a3a3e" CornerRadius="12">
+                    <TextBlock x:Name="TxtModifierLong"
+                               Text="L" Foreground="#9da0a4"
+                               FontFamily="Segoe UI" FontSize="80"
+                               HorizontalAlignment="Center"/>
                 </Border>
             </Grid>
 
