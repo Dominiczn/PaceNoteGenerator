@@ -1,5 +1,6 @@
 ﻿using Pace_Note_Generator.Backend.Database;
 using Pace_Note_Generator.Backend.Models;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace Pace_Note_Generator.Frontend.UserControls.Stages
@@ -19,7 +20,16 @@ namespace Pace_Note_Generator.Frontend.UserControls.Stages
 
         private void BtnDeleteStage_Click(object sender, System.Windows.RoutedEventArgs e)
         {
+            if (LvStages.SelectedItem is Stage stage)
+            {
+                MessageBoxResult result = MessageBox.Show($"Delete '{stage.Name}'? This cant be undone.", "Delete Stage", MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
+                if (result == MessageBoxResult.Yes)
+                {
+                    DataAccess.DeleteStage(stage.StageId);
+                    LvStages.ItemsSource = DataAccess.GetStages();
+                }
+            }
         }
 
         private void BtnOpenStage_Click(object sender, System.Windows.RoutedEventArgs e)
