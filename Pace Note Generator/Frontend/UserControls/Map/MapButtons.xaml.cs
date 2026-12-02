@@ -14,14 +14,14 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
         public event EventHandler? CheckpointAdded;
         public event EventHandler? CheckpointRemoved;
         public event EventHandler? CalculateRoute;
-        public event EventHandler? GeneratePacenotes;
+        public event EventHandler? CreateStage;
 
         public void SetGenerateEnabled(bool enabled)
         {
-            BtnGeneratePacenotes.IsEnabled = enabled;
+            BtnCreateStage.IsEnabled = enabled;
 
-            if (enabled ) { BrdGeneratePacenotes.ClearValue(OpacityProperty); }
-            else { BrdGeneratePacenotes.Opacity = 0.4; }
+            if (enabled ) { BrdCreateStage.ClearValue(OpacityProperty); }
+            else { BrdCreateStage.Opacity = 0.4; }
         }
 
         private void BtnAddCheckpoint_Click(object sender, RoutedEventArgs e)
@@ -39,9 +39,9 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
             CalculateRoute?.Invoke(this, EventArgs.Empty);
         }
 
-        private void BtnGeneratePacenotes_Click(object sender, RoutedEventArgs e)
+        private void BtnCreateStage_Click(object sender, RoutedEventArgs e)
         {
-            GeneratePacenotes?.Invoke(this, EventArgs.Empty);
+            CreateStage?.Invoke(this, EventArgs.Empty);
         }
     }
 }

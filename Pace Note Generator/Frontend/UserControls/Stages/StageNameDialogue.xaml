@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="Pace_Note_Generator.Frontend.UserControls.Stages.StageNameDialogue"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Pace_Note_Generator.Frontend.UserControls.Stages"
+             mc:Ignorable="d" 
+             Background="#2b2b2e"
+             d:DesignHeight="800" d:DesignWidth="1200">
+    <Border BorderBrush="#9da0a4" BorderThickness="5">
+        <Grid Height="800" Width="1200">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="14*"/>
+                <RowDefinition Height="9*"/>
+                <RowDefinition Height="8*"/>
+                <RowDefinition Height="8*"/>
+                <RowDefinition Height="9*"/>
+                <RowDefinition Height="25*"/>
+                <RowDefinition Height="10*"/>
+                <RowDefinition Height="17*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <TextBlock Text="New Stage" FontFamily="Segoe UI" FontSize="80"
+                           Foreground="#9da0a4"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <Button x:Name="BtnCloseNewStagePopup"
+                        Content="X " FontFamily="Bahnschrift" FontSize="60"
+                        Background="Transparent" Foreground="#C43A3A"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        BorderThickness="0"
+                        Style="{StaticResource NoBlueButton}"
+                        Click="BtnCloseNewStagePopup_Click"/>
+            </Grid>
+
+            <!--Title-->
+            <TextBlock Grid.Row="1"
+                       Text="Name:" FontFamily="Segoe UI" FontSize="50"
+                       Foreground="#9da0a4"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" x:Name="TxtName"
+                     Margin="150,0,150,0" Padding="10,0"
+                     d:Text="Forest Rally"  FontFamily="Segoe UI" FontSize="40" MaxLength="23"
+                     Background="Transparent" Foreground="#9da0a4"
+                     BorderBrush="#9da0a4" BorderThickness="2"
+                     CaretBrush="#9da0a4"/>
+            <TextBlock Grid.Row="3" x:Name="TxtNameErrorMessage"
+                       Margin="150,0,0,0"
+                       d:Text="A stage with this name already exists" FontFamily="Segoe UI" FontSize="30"
+                       Foreground="Red"
+                       VerticalAlignment="Top"/>
+
+            <!--Description-->
+            <TextBlock Grid.Row="4"
+                       Text="Description:" FontFamily="Segoe UI" FontSize="50"
+                       Foreground="#9da0a4"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="5" x:Name="TxtDescription"
+                     Margin="150,0,150,0" Padding="10,0"
+                     d:Text="Here is a very long description to demonstrate that the text in this text box stays in the box"  FontFamily="Segoe UI" FontSize="35" MaxLength="104"
+                     Background="Transparent" Foreground="#9da0a4"
+                     BorderBrush="#9da0a4" BorderThickness="2"
+                     CaretBrush="#9da0a4"
+                     TextWrapping="Wrap" AcceptsReturn="True"/>
+
+            <!--Save Stage Button-->
+            <Border Grid.Row="7" 
+                    CornerRadius="20" 
+                    BorderThickness="3" BorderBrush="#FEFBFB" Background="#141414"
+                    Height="80" Width="200" Margin="5"
+                    Style="{StaticResource LowerBorderOpacity}">
+                <Button x:Name="BtnSaveStage"
+                        Content="Save" 
+                        Background="Transparent" Foreground="White"
+                        BorderBrush="Transparent" 
+                        FontFamily="Segoe UI" FontSize="45"
+                        Style="{StaticResource NoBlueButton}"
+                        Click="BtnSaveStage_Click"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

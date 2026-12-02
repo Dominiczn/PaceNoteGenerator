@@ -43,11 +43,17 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
             MapButtonsPanel.CheckpointAdded += AddMarker_Checkpoint;
             MapButtonsPanel.CheckpointRemoved += RemoveMarker_Checkpoint;
             MapButtonsPanel.CalculateRoute += CalculateRoute;
-            MapButtonsPanel.GeneratePacenotes += GeneratePacenotes;
+            MapButtonsPanel.CreateStage += CreateStage;
+            NewStageDialogue.ClosePopupRequested += NewStageDialogue_ClosePopupRequested;
+        }
+
+        private void NewStageDialogue_ClosePopupRequested(object? sender, EventArgs e)
+        {
+            GrdNewStagePopup.Visibility = Visibility.Collapsed;
         }
 
         //uses the PathAnalyser class to create pacenotes for the provided route. Whether the a straight is displayed is decided by its length being greater than 100m. This is then printed to the debug output
-        private void GeneratePacenotes(object? sender, EventArgs e)
+        private void CreateStage(object? sender, EventArgs e)
         {
             if (nodes.Count == 0) { return; }
             PathAnalyser path = new PathAnalyser(nodes);
@@ -60,6 +66,8 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
                     Debug.WriteLine($"{pacenotes[i].CornerSeverity} {pacenotes[i].Direction}");
                 }
             }
+
+            GrdNewStagePopup.Visibility = Visibility.Visible;
         }
 
         //Checks if the user is placing a marker or if there is enough waypoints to calculate a route and if there is, the OsrmApiClient class is used to make a list of nodes

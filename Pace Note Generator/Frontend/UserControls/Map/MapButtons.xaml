@@ -79,15 +79,15 @@
                             Click="BtnCalculateRoute_Click"/>
                 </Border>
 
-                <!--Generate Pacenotes button-->
-                <Border x:Name="BrdGeneratePacenotes"
+                <!--Create Stage button-->
+                <Border x:Name="BrdCreateStage"
                         Grid.Row="2"
                         CornerRadius="20" 
                         Background="#E2001A" 
                         Width ="150" Margin="5" 
                         Style="{StaticResource LowerBorderOpacity}">
-                    <Button x:Name="BtnGeneratePacenotes"
-                            Content="Generate Pacenotes" 
+                    <Button x:Name="BtnCreateStage"
+                            Content="Create Stage" 
                             Height="50" Width="150" 
                             Background="Transparent" Foreground="White"
                             BorderBrush="Transparent" 
@@ -95,7 +95,7 @@
                             FontSize="15"
                             Style="{StaticResource NoBlueButton}"
                             IsEnabled="False"
-                            Click="BtnGeneratePacenotes_Click"/>
+                            Click="BtnCreateStage_Click"/>
                 </Border>
             </Grid>
         </Viewbox>

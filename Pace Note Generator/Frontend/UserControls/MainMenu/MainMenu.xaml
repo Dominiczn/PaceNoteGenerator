@@ -67,7 +67,7 @@
                 <Button x:Name="BtnExit"
                 Grid.Row="3"
                 Content="Exit"
-                Width ="30"
+                Width="30"
                 Background="Transparent" Foreground="White"
                 BorderThickness="0"
                 FontFamily="Segoe UI"

@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:Pace_Note_Generator.Frontend.UserControls.Map"
              xmlns:userControls="clr-namespace:Pace_Note_Generator.Frontend.UserControls.Map"
              xmlns:gmap="clr-namespace:GMap.NET.WindowsPresentation;assembly=GMap.NET.WindowsPresentation"
+             xmlns:stages="clr-namespace:Pace_Note_Generator.Frontend.UserControls.Stages"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
@@ -19,6 +20,14 @@
                 <userControls:MapButtons x:Name="MapButtonsPanel"/>
             </StackPanel>
         </Border>
+
+        <Grid x:Name="GrdNewStagePopup" Grid.RowSpan="10" Grid.ColumnSpan="10" Visibility="Collapsed">
+            <Rectangle Fill="#AA000000"/>
+            <Viewbox Margin="300">
+                <stages:StageNameDialogue x:Name="NewStageDialogue"/>
+            </Viewbox>
+
+        </Grid>
     </Grid>
 </UserControl>
     
