@@ -23,7 +23,10 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
 
         private void DisplayStraightPacenote(Pacenote pacenote)
         {
-            TxtStraight.FontSize = pacenote.StraightLength >= 100 ? 400 : 500;
+            //TxtStraight.FontSize = pacenote.StraightLength >= 100 ? 400 : 500;
+            if (pacenote.StraightLength <= 100) { TxtStraight.FontSize = 500; }
+            else if (pacenote.StraightLength > 100 && pacenote.StraightLength < 1000) { TxtStraight.FontSize = 400; }
+            else { TxtStraight.FontSize = 300; }
 
             TxtStraight.Text = $"{pacenote.StraightLength}";
 

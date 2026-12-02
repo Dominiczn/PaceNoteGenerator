@@ -128,7 +128,7 @@ CREATE TABLE IF NOT EXISTS ""Stage"" (
 			using (var db = new SqliteConnection($"Filename={dbpath}"))
 			{
 				db.Open();
-				var selectCommand = new SqliteCommand("SELECT StageId, Name, Description, Distance FROM Stage ORDER BY StageId", db);
+				var selectCommand = new SqliteCommand("SELECT StageId, Name, Description, Distance FROM Stage ORDER BY StageId DESC", db);
 
 				SqliteDataReader query = selectCommand.ExecuteReader();
 

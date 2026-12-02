@@ -24,13 +24,19 @@ namespace Pace_Note_Generator.Backend.Analysis
                 Pacenote pacenote = ClassifyCorner(nodes, allGroups);
                 if (pacenote.CornerSeverity == CornerSeverity.Straight)
                 {
-                    pacenote.StraightLength = (int)CalculateStraightLength(nodes);
+                    pacenote.StraightLength = RoundStraightLength(CalculateStraightLength(nodes));
                 }
 
                 pacenotes.Add(pacenote);
             }
 
             return pacenotes;
+        }
+
+        private int RoundStraightLength(double length)
+        {
+            if (length <= 500) { return (int)(Math.Round(length / 50) * 50); }
+            else { return (int)(Math.Round(length /100) * 100); }
         }
         
 
