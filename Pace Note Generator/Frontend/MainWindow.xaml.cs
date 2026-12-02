@@ -21,21 +21,36 @@ namespace Pace_Note_Generator
             MainContent.Content = mainMenu;
         }
 
-        private void MainMenu_NewStageRequested(object? sender, EventArgs e)
-        {
-            MainContent.Content = new MapView();
-        }
-
-        private void MainMenu_OpenStageRequested(object? sender, EventArgs e)
+        private void ShowStageList()
         {
             StageList stageList = new StageList();
             stageList.OpenStageRequested += StageList_OpenStageRequested;
             MainContent.Content = stageList;
         }
 
+        private void MainMenu_NewStageRequested(object? sender, EventArgs e)
+        {
+            MapView mapView = new MapView();
+            mapView.StageCreated += MapView_StageCreated;
+            MainContent.Content = mapView;
+        }
+
+        private void MapView_StageCreated(object? sender, EventArgs e)
+        {
+            ShowStageList();
+        }
+
+
+        private void MainMenu_OpenStageRequested(object? sender, EventArgs e)
+        {
+            ShowStageList();
+        }
+
         private void StageList_OpenStageRequested(object? sender, int stageId)
         {
             MainContent.Content = new PacenotesView(DataAccess.GetPacenotes(stageId));
         }
+
+
     }
 } 

@@ -4,6 +4,7 @@ using GMap.NET.WindowsPresentation;
 using Pace_Note_Generator.Backend;
 using Pace_Note_Generator.Backend.Analysis;
 using Pace_Note_Generator.Backend.API;
+using Pace_Note_Generator.Backend.Database;
 using Pace_Note_Generator.Backend.Enums_and_Structs;
 using System.Diagnostics;
 using System.Windows;
@@ -20,6 +21,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
         private bool isPlacingMarker = false;
         private List<Waypoint> waypoints = new List<Waypoint>();
         private List<Node> nodes = new List<Node>();
+        public event EventHandler? StageCreated;
 
         public MapView()
         {
@@ -44,29 +46,52 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
             MapButtonsPanel.CheckpointRemoved += RemoveMarker_Checkpoint;
             MapButtonsPanel.CalculateRoute += CalculateRoute;
             MapButtonsPanel.CreateStage += CreateStage;
-            NewStageDialogue.ClosePopupRequested += NewStageDialogue_ClosePopupRequested;
+            NewStageDialogue.ClosePopupRequested += NewStageDialogue_ClosePopup;
+            NewStageDialogue.SaveStage += NewStageDialogue_SaveStage;
         }
 
-        private void NewStageDialogue_ClosePopupRequested(object? sender, EventArgs e)
+        private void NewStageDialogue_ClosePopup(object? sender, EventArgs e)
         {
             GrdNewStagePopup.Visibility = Visibility.Collapsed;
+        }
+
+        private void NewStageDialogue_SaveStage(object? sender, EventArgs e)
+        {
+            GrdNewStagePopup.Visibility = Visibility.Collapsed;
+
+            PathAnalyser path = new PathAnalyser(nodes);
+            List<Pacenote> allPacenotes = path.AnalysePath();
+
+            List<Pacenote> pacenotes = new List<Pacenote>();
+            foreach (Pacenote pacenote in allPacenotes)
+            {
+                if (pacenote.CornerSeverity == CornerSeverity.Straight && pacenote.StraightLength < 100) { continue; }
+                pacenotes.Add(pacenote);
+            }
+
+            double distance = 0.0;
+            
+            for (int i = 1; i < nodes.Count; i++)
+            {
+                distance += Geomath.GetDistance(nodes[i - 1], nodes[i]);
+            }
+
+            string name = NewStageDialogue.StageName;
+            DataAccess.AddStage(name, NewStageDialogue.StageDescription, (int)Math.Round(distance));
+
+            for (int i = 0; i < pacenotes.Count; i++)
+            {
+                DataAccess.AddPacenote(name, i + 1, pacenotes[i]);
+            }
+
+            NewStageDialogue.ResetNewStageFields();
+            StageCreated?.Invoke(this, EventArgs.Empty);
         }
 
         //uses the PathAnalyser class to create pacenotes for the provided route. Whether the a straight is displayed is decided by its length being greater than 100m. This is then printed to the debug output
         private void CreateStage(object? sender, EventArgs e)
         {
             if (nodes.Count == 0) { return; }
-            PathAnalyser path = new PathAnalyser(nodes);
-            {
-
-                List<Pacenote> pacenotes = path.AnalysePath();
-                for (int i = 0; i < pacenotes.Count; i++)
-                {
-                    if (pacenotes[i].CornerSeverity == CornerSeverity.Straight && pacenotes[i].StraightLength < 100) { continue; }
-                    Debug.WriteLine($"{pacenotes[i].CornerSeverity} {pacenotes[i].Direction}");
-                }
-            }
-
             GrdNewStagePopup.Visibility = Visibility.Visible;
         }
 
