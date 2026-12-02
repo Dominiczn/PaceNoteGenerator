@@ -17,15 +17,21 @@
             <RowDefinition Height="25*"/>
         </Grid.RowDefinitions>
 
+        <Button x:Name="BtnHome"
+                Content="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="80"
+                Foreground="#9da0a4" Background="Transparent" BorderThickness="0"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20"
+                Style="{StaticResource NoBlueButton}"
+                Click="BtnHome_Click"/>
+        
         <!--Shows the user the keybinds for the hazards-->
-
         <Viewbox Grid.Row="0">
             <Grid Width="2560">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="80*"/>
                     <ColumnDefinition Width="20*"/>
                 </Grid.ColumnDefinitions>
-
+                
                 <TextBlock Foreground="#9da0a4" Grid.Column="0" VerticalAlignment="Top"
                            HorizontalAlignment="Center"
                            TextAlignment="Center"

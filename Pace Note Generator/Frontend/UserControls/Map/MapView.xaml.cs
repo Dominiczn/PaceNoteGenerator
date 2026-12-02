@@ -22,6 +22,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
         private List<Waypoint> waypoints = new List<Waypoint>();
         private List<Node> nodes = new List<Node>();
         public event EventHandler? StageCreated;
+        public event EventHandler? HomeRequested;
 
         public MapView()
         {
@@ -48,11 +49,17 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
             MapButtonsPanel.CreateStage += CreateStage;
             NewStageDialogue.ClosePopupRequested += NewStageDialogue_ClosePopup;
             NewStageDialogue.SaveStage += NewStageDialogue_SaveStage;
+            MapButtonsPanel.HomeRequested += MapButtonsPanel_HomeRequested;
         }
 
         private void NewStageDialogue_ClosePopup(object? sender, EventArgs e)
         {
             GrdNewStagePopup.Visibility = Visibility.Collapsed;
+        }
+
+        private void MapButtonsPanel_HomeRequested(object? sender, EventArgs e)
+        {
+            HomeRequested?.Invoke(this, EventArgs.Empty);
         }
 
         private void NewStageDialogue_SaveStage(object? sender, EventArgs e)

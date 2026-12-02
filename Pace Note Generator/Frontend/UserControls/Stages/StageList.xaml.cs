@@ -6,7 +6,9 @@ namespace Pace_Note_Generator.Frontend.UserControls.Stages
 {
     public partial class StageList : UserControl
     {
-       public StageList()
+        public event EventHandler? HomeRequested;
+
+        public StageList()
         {
             InitializeComponent();
 
@@ -26,6 +28,11 @@ namespace Pace_Note_Generator.Frontend.UserControls.Stages
             {
                 OpenStageRequested?.Invoke(this, stage.StageId);
             }
+        }
+
+        private void BtnHome_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            HomeRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }

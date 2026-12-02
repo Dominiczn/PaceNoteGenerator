@@ -15,6 +15,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
         private readonly DispatcherTimer dispatcherTimer = new DispatcherTimer();
         private readonly Stopwatch stopwatch = new Stopwatch();
         private readonly DispatcherTimer hazardTimer = new DispatcherTimer();
+        public event EventHandler? HomeRequested;
 
         private readonly Dictionary<Key, string> hazardKeys = new Dictionary<Key, string>()
         {
@@ -136,6 +137,35 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
             }
 
             e.Handled = true;
+        }
+
+        private void ConfimLeavingStage()
+        {
+            bool wasRunning = stopwatch.IsRunning;
+            stopwatch.Stop();
+            dispatcherTimer.Stop();
+
+            MessageBoxResult result = MessageBox.Show("Are you sure that you want to leave this stage?", "Leave Stage", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                hazardTimer.Stop();
+                HomeRequested?.Invoke(this, EventArgs.Empty);
+            }
+            else
+            {
+                if (wasRunning)
+                {
+                    stopwatch.Start();
+                    dispatcherTimer.Start();
+                }
+                Focus();
+            }
+        }
+
+        private void BtnHome_Click(object sender, RoutedEventArgs e)
+        {
+            ConfimLeavingStage();
         }
     }
 }

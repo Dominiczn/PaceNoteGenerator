@@ -20,6 +20,13 @@
                 <RowDefinition Height="25*"/>
             </Grid.RowDefinitions>
 
+            <Button x:Name="BtnHome" Grid.RowSpan="2"
+                    Content="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="80"
+                    Foreground="White" Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20"
+                    Style="{StaticResource NoBlueButton}"
+                    Click="BtnHome_Click"/>
+
             <ListView x:Name="LvStages" Grid.Column="1" Grid.Row="1"
                         Background="Transparent" BorderBrush="#9da0a4">
                 <ListView.ItemContainerStyle>

@@ -15,6 +15,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
         public event EventHandler? CheckpointRemoved;
         public event EventHandler? CalculateRoute;
         public event EventHandler? CreateStage;
+        public event EventHandler? HomeRequested;
 
         public void SetGenerateEnabled(bool enabled)
         {
@@ -42,6 +43,11 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
         private void BtnCreateStage_Click(object sender, RoutedEventArgs e)
         {
             CreateStage?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void BtnHome_Click(object sender, RoutedEventArgs e)
+        {
+            HomeRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }
