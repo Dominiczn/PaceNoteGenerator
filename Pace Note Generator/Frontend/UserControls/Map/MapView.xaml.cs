@@ -76,6 +76,12 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
                 pacenotes.Add(pacenote);
             }
 
+            if (pacenotes.Count == 0)
+            {
+                MessageBox.Show("This route is too short to generate any pacenotes. Try a longer route.");
+                return;
+            }
+
             double distance = 0.0;
             
             for (int i = 1; i < nodes.Count; i++)
@@ -118,7 +124,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Map
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Calculating route failed due to {ex}");
+                MessageBox.Show("Couldn't calculate the route. Check your internet connection and try again.", "Route Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

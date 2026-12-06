@@ -18,7 +18,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Stages
 
         public event EventHandler<int>? OpenStageRequested;
 
-        private void BtnDeleteStage_Click(object sender, System.Windows.RoutedEventArgs e)
+        private void BtnDeleteStage_Click(object sender, RoutedEventArgs e)
         {
             if (LvStages.SelectedItem is Stage stage)
             {
@@ -32,7 +32,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Stages
             }
         }
 
-        private void BtnOpenStage_Click(object sender, System.Windows.RoutedEventArgs e)
+        private void BtnOpenStage_Click(object sender, RoutedEventArgs e)
         {
             if (LvStages.SelectedItem is Stage stage)
             {
@@ -40,7 +40,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Stages
             }
         }
 
-        private void BtnHome_Click(object sender, System.Windows.RoutedEventArgs e)
+        private void BtnHome_Click(object sender, RoutedEventArgs e)
         {
             HomeRequested?.Invoke(this, EventArgs.Empty);
         }
