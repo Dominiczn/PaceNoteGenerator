@@ -1,7 +1,4 @@
 ﻿using Pace_Note_Generator.Backend.Utils;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Pace_Note_Generator.Backend
 {
