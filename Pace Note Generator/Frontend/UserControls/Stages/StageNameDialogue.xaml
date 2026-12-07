@@ -20,6 +20,7 @@
                 <RowDefinition Height="17*"/>
             </Grid.RowDefinitions>
 
+            <!--Title-->
             <Grid Grid.Row="0">
                 <TextBlock Text="New Stage" FontFamily="Segoe UI" FontSize="80"
                            Foreground="#9da0a4"
@@ -34,17 +35,32 @@
                         Click="BtnCloseNewStagePopup_Click"/>
             </Grid>
 
-            <!--Title-->
+            <!--Name-->
             <TextBlock Grid.Row="1"
                        Text="Name:" FontFamily="Segoe UI" FontSize="50"
                        Foreground="#9da0a4"
                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBox Grid.Row="2" x:Name="TxtName"
-                     Margin="150,0,150,0" Padding="10,0"
-                     d:Text="Forest Rally"  FontFamily="Segoe UI" FontSize="40" MaxLength="23"
-                     Background="Transparent" Foreground="#9da0a4"
-                     BorderBrush="#9da0a4" BorderThickness="2"
-                     CaretBrush="#9da0a4"/>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="150"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="1" x:Name="TxtName" 
+                         Padding="10,0"
+                         d:Text="Forest Rally"  FontFamily="Segoe UI" FontSize="40" MaxLength="23"
+                         Background="Transparent" Foreground="#9da0a4"
+                         BorderBrush="#9da0a4" BorderThickness="2"
+                         CaretBrush="#9da0a4"/>
+                <TextBlock Grid.Column="0" Text="*" 
+                           Foreground="Red" 
+                           FontFamily="Segoe UI" FontSize="60"
+                           HorizontalAlignment="Right" VerticalAlignment="Top"/>
+
+            </Grid>
+            
             <TextBlock Grid.Row="3" x:Name="TxtNameErrorMessage"
                        Margin="150,0,0,0"
                        d:Text="A stage with this name already exists" FontFamily="Segoe UI" FontSize="30"
