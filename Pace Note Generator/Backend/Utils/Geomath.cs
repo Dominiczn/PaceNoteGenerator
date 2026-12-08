@@ -51,7 +51,11 @@ namespace Pace_Note_Generator.Backend
             double sideA = GetDistance(node1, node2);
             double sideB = GetDistance(node2, node3);
             double sideC = GetDistance(node1, node3);
-            return (sideA * sideB * sideC) / (Math.Sqrt((sideA + sideB + sideC) * (sideB + sideC - sideA) * (sideC + sideA - sideB) * (sideA + sideB - sideC)));
+            double areaTerm = (sideA + sideB + sideC) * (sideB + sideC - sideA) * (sideC + sideA - sideB) * (sideA + sideB - sideC);
+
+            if (areaTerm <= 0) { return double.MaxValue; }
+
+            return (sideA * sideB * sideC) / (Math.Sqrt(areaTerm));
         }
 
         //helper method so calculating the direction of a corner (3 nodes at a time) direction is only 1 method
@@ -121,7 +125,11 @@ namespace Pace_Note_Generator.Backend
         public static int CalculateCorneringSpeed(Node node1, Node node2, Node node3)
         {
             double radius = CircumcircleRadius(node1, node2, node3);
-            return (int)Math.Sqrt(CornerThresholds.ComfortableCorneringGForce * radius * 9.81);
+            double speed = Math.Sqrt(CornerThresholds.ComfortableCorneringGForce * radius * 9.81);
+
+            if (speed > 1000) { return 1000; } //a straight line has infinite radius, so this caps the speed before it upsets Einstein
+
+            return (int)speed;
         }
 
         public static bool IsStraight(Node node1, Node node2, Node node3)

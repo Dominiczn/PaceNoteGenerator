@@ -1,10 +1,4 @@
-﻿using Pace_Note_Generator.Backend.Utils;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
-
-namespace Pace_Note_Generator.Backend.Analysis
+﻿namespace Pace_Note_Generator.Backend.Analysis
 {
     public class PathAnalyser
     {
@@ -12,7 +6,7 @@ namespace Pace_Note_Generator.Backend.Analysis
 
         public PathAnalyser(List<Node> nodeList)
         {
-            NodeList = new List<Node>(nodeList);
+            NodeList = SampleRoute(nodeList, 30);
         }
         public List<Pacenote> AnalysePath()
         {
@@ -36,9 +30,39 @@ namespace Pace_Note_Generator.Backend.Analysis
         private int RoundStraightLength(double length)
         {
             if (length <= 500) { return (int)(Math.Round(length / 50) * 50); }
-            else { return (int)(Math.Round(length /100) * 100); }
+            else { return (int)(Math.Round(length / 100) * 100); }
         }
-        
+
+        private List<Node> SampleRoute(List<Node> nodes, double spacing)
+        {
+            List<Node> sampled = new List<Node>();
+            if (nodes.Count == 0) { return sampled; }
+
+            sampled.Add(nodes[0]);
+            double distanceSinceLastPoint = 0;
+
+            for (int i = 1; i < nodes.Count; i++)
+            {
+                Node start = nodes[i - 1];
+                Node end = nodes[i];
+                double segmentLength = Geomath.GetDistance(start, end);
+
+                double position = spacing - distanceSinceLastPoint;
+                while (position <= segmentLength)
+                {
+                    double proportionAlongSegment = position / segmentLength;
+                    double newPointLatitude = start.Latitude + (end.Latitude - start.Latitude) * proportionAlongSegment;
+                    double newPointLongitude = start.Longitude + (end.Longitude - start.Longitude) * proportionAlongSegment;
+                    sampled.Add(new Node(newPointLatitude, newPointLongitude));
+
+                    position += spacing;
+                }
+
+                distanceSinceLastPoint = segmentLength - (position - spacing);
+            }
+
+            return sampled;
+        }
 
         public List<List<Node>> GroupCorners()
         {
@@ -107,15 +131,15 @@ namespace Pace_Note_Generator.Backend.Analysis
             if (corner[1].Direction == Direction.Straight) { pacenote.CornerSeverity = CornerSeverity.Straight; }
             else
             {
-                double highestSpeed = 0;
+                double lowestSpeed = double.MaxValue;
                 for (int i = 1; i < corner.Count - 1; i++)
                 {
                     int currentSpeed = Geomath.CalculateCorneringSpeed(corner[i - 1], corner[i], corner[i + 1]);
 
-                    if (currentSpeed > highestSpeed) { highestSpeed = currentSpeed; }
+                    if (currentSpeed < lowestSpeed) { lowestSpeed = currentSpeed; }
                 }
 
-                pacenote.CornerSeverity = Geomath.ClassifyCornerSeverity(highestSpeed);
+                pacenote.CornerSeverity = Geomath.ClassifyCornerSeverity(lowestSpeed);
             }
 
             return pacenote;
