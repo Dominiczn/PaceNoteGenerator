@@ -61,7 +61,7 @@ namespace Pace_Note_Generator.Backend
         //helper method so calculating the direction of a corner (3 nodes at a time) direction is only 1 method
         public static Direction CalculateNodesDirection(Node node1, Node node2, Node node3)
         {
-            double crossProduct = CalculateCrossProuct(node1, node2, node3);
+            double crossProduct = CalculateCrossProduct(node1, node2, node3);
             if (Geomath.IsStraight(node1, node2, node3)) { return Direction.Straight; }
             else
             {
@@ -112,7 +112,7 @@ namespace Pace_Note_Generator.Backend
         }
 
         //calculates the 2D cross product of the 3 nodes to figure out where a corner is and which way it turns
-        public static double CalculateCrossProuct(Node node1, Node node2, Node node3)
+        public static double CalculateCrossProduct(Node node1, Node node2, Node node3)
         {
             (double ABx, double ABy) = Geomath.ConvertToEquirectangular(node1, node2);
             (double BCx, double BCy) = Geomath.ConvertToEquirectangular(node2, node3);
@@ -144,7 +144,7 @@ namespace Pace_Note_Generator.Backend
             (double ABx, double ABy) = ConvertToEquirectangular(node1, node2);
             (double BCx, double BCy) = ConvertToEquirectangular(node2, node3);
 
-            double crossProduct = CalculateCrossProuct(node1, node2, node3);
+            double crossProduct = CalculateCrossProduct(node1, node2, node3);
             double dotProduct = (ABx * BCx) + (ABy * BCy);
 
             return Math.Abs(ToDegrees(Math.Atan2(crossProduct, dotProduct)));

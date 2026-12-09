@@ -139,7 +139,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
             e.Handled = true;
         }
 
-        private void ConfimLeavingStage()
+        private void ConfirmLeavingStage()
         {
             bool wasRunning = stopwatch.IsRunning;
             stopwatch.Stop();
@@ -165,7 +165,7 @@ namespace Pace_Note_Generator.Frontend.UserControls.Pacenotes
 
         private void BtnHome_Click(object sender, RoutedEventArgs e)
         {
-            ConfimLeavingStage();
+            ConfirmLeavingStage();
         }
     }
 }

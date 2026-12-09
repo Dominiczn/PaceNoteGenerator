@@ -76,7 +76,7 @@ namespace ConsoleTestApp
                 //testPath.GroupCorners();
 
                 //Console.WriteLine(Geomath.CircumcircleRadius(nodes[2], nodes[3], nodes[4]));
-                //Console.WriteLine(Geomath.CalculateCrossProuct(nodes[0], nodes[1], nodes[2]));
+                //Console.WriteLine(Geomath.CalculateCrossProduct(nodes[0], nodes[1], nodes[2]));
             }
         }
     }
