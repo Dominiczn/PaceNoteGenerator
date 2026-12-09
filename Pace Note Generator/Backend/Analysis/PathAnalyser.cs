@@ -1,4 +1,6 @@
-﻿namespace Pace_Note_Generator.Backend.Analysis
+﻿using Pace_Note_Generator.Backend.Utils;
+
+namespace Pace_Note_Generator.Backend.Analysis
 {
     public class PathAnalyser
     {
@@ -113,9 +115,50 @@
             {
                 pacenote = CalculateCornerSeverity(corner);
                 pacenote.Direction = CalculateCornerDirection(corner);
+
+                pacenote.IsLong = IsCornerLong(corner, pacenote.CornerSeverity);
+                CalculateTightensWidens(corner, pacenote);
             }
 
             return pacenote;
+        }
+
+        private bool IsCornerLong(List<Node> corner, CornerSeverity severity)
+        {
+            if (severity == CornerSeverity.Hairpin) { return false; }
+
+            double totalAngle = 0;
+            for (int i = 1; i < corner.Count - 1; i++)
+            {
+                totalAngle += Geomath.CalculateTurnAngle(corner[i - 1], corner[i], corner[i + 1]);
+            }
+
+            return totalAngle > CornerThresholds.LongCornerAngle;
+        }
+
+        private double CalculateAverageSpeed(List<Node> corner, int start, int end)
+        {
+            double totalspeed = 0;
+            int count = 0;
+            for (int i = start; i < end; i++)
+            {
+                totalspeed += Geomath.CalculateCorneringSpeed(corner[i - 1], corner[i], corner[i + 1]);
+                count++;
+            }
+            return totalspeed / count;
+        }
+
+        private void CalculateTightensWidens(List<Node> corner, Pacenote pacenote)
+        {
+            if (corner.Count < 5) {  return; }
+
+            int middle = corner.Count / 2;
+
+            double startSpeed = CalculateAverageSpeed(corner, 1, middle);
+            double endSpeed = CalculateAverageSpeed(corner, middle, corner.Count - 1);
+
+            if (startSpeed < endSpeed * CornerThresholds.TightensWidensRatio) { pacenote.Tightens = true; }
+            else if (endSpeed > startSpeed * CornerThresholds.TightensWidensRatio) { pacenote.Widens = true; }
         }
 
         private Direction CalculateCornerDirection(List<Node> corner)

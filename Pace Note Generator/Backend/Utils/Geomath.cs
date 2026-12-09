@@ -138,5 +138,16 @@ namespace Pace_Note_Generator.Backend
             else {  return false; }
 
         }
+
+        public static double CalculateTurnAngle(Node node1, Node node2, Node node3)
+        {
+            (double ABx, double ABy) = ConvertToEquirectangular(node1, node2);
+            (double BCx, double BCy) = ConvertToEquirectangular(node2, node3);
+
+            double crossProduct = CalculateCrossProuct(node1, node2, node3);
+            double dotProduct = (ABx * BCx) + (ABy * BCy);
+
+            return Math.Abs(ToDegrees(Math.Atan2(crossProduct, dotProduct)));
+        }
     }
 }
