@@ -7,6 +7,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+	<ApplicationIcon>Frontend/AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -57,10 +58,6 @@
     <Resource Include="Frontend\UserControls\Images\TwoLeft.png" />
     <Resource Include="Frontend\UserControls\Images\TwoRight.png" />
     <Resource Include="Frontend\UserControls\MainMenu\Transparent Background.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Backend\Services\" />
   </ItemGroup>
 
   <ItemGroup>
