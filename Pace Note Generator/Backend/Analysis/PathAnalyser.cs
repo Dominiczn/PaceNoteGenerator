@@ -74,7 +74,7 @@ namespace Pace_Note_Generator.Backend.Analysis
         }
 
         //Groups nodes on a route into left corners, right corners, and straights
-        //TODO: last few nodes get cut off if number of nodes in list isnt multiple of 3. FIX IT
+        //last 2 nodes aren't grouped as 3 nodes are needed to classify a corner
         private void GroupCornersRecursive(List<List<Node>> allGroups)
         {
             if (NodeList.Count < 3) { return; }
@@ -116,8 +116,11 @@ namespace Pace_Note_Generator.Backend.Analysis
                 pacenote = CalculateCornerSeverity(corner);
                 pacenote.Direction = CalculateCornerDirection(corner);
 
-                pacenote.IsLong = IsCornerLong(corner, pacenote.CornerSeverity);
-                CalculateTightensWidens(corner, pacenote);
+                if (pacenote.Direction != Direction.Straight)
+                {
+                    pacenote.IsLong = IsCornerLong(corner, pacenote.CornerSeverity);
+                    CalculateTightensWidens(corner, pacenote);
+                }
             }
 
             return pacenote;
@@ -157,7 +160,7 @@ namespace Pace_Note_Generator.Backend.Analysis
             double startSpeed = CalculateAverageSpeed(corner, 1, middle);
             double endSpeed = CalculateAverageSpeed(corner, middle, corner.Count - 1);
 
-            if (startSpeed < endSpeed * CornerThresholds.TightensWidensRatio) { pacenote.Tightens = true; }
+            if (startSpeed > endSpeed * CornerThresholds.TightensWidensRatio) { pacenote.Tightens = true; }
             else if (endSpeed > startSpeed * CornerThresholds.TightensWidensRatio) { pacenote.Widens = true; }
         }
 
@@ -188,7 +191,7 @@ namespace Pace_Note_Generator.Backend.Analysis
             return pacenote;
         }
 
-        //adds the last node of the previous group to the start of the current one
+        //adds the first node the of next group to the group
         private List<Node> Add1ForwardsNodeToCorner(List<Node> corner, List<List<Node>> allCorners)
         {
             int cornerIndexInAllCorners = 0;
@@ -201,8 +204,6 @@ namespace Pace_Note_Generator.Backend.Analysis
             {
                 corner.Add( allCorners[cornerIndexInAllCorners + 1].First());
             }
-
-            else { Console.WriteLine("Corner is at the edge"); }
 
             return corner;
         }
@@ -220,8 +221,6 @@ namespace Pace_Note_Generator.Backend.Analysis
                 corner.Add(allCorners[cornerIndexInAllCorners + 1].First());
                 corner.Insert(0, allCorners[cornerIndexInAllCorners - 1].Last());
             }
-
-            //else { Console.WriteLine("Corner is at the edge"); }
 
             return corner;
         }
