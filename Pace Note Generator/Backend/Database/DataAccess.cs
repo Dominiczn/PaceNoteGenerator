@@ -1,8 +1,6 @@
 ﻿using Microsoft.Data.Sqlite;
 using Pace_Note_Generator.Backend.Models;
-using System.Data;
 using System.IO;
-using System.Security.Cryptography.X509Certificates;
 
 namespace Pace_Note_Generator.Backend.Database
 {

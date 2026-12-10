@@ -6,7 +6,6 @@ using Pace_Note_Generator.Backend.Analysis;
 using Pace_Note_Generator.Backend.API;
 using Pace_Note_Generator.Backend.Database;
 using Pace_Note_Generator.Backend.Enums_and_Structs;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;

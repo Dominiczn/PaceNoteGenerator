@@ -1,5 +1,4 @@
-﻿using Pace_Note_Generator.Backend;
-using Pace_Note_Generator.Backend.Database;
+﻿using Pace_Note_Generator.Backend.Database;
 using Pace_Note_Generator.Frontend.UserControls.MainMenu;
 using Pace_Note_Generator.Frontend.UserControls.Map;
 using Pace_Note_Generator.Frontend.UserControls.Pacenotes;

@@ -1,8 +1,5 @@
 ﻿using GMap.NET.WindowsPresentation;
 using Pace_Note_Generator.Backend.Enums_and_Structs;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Pace_Note_Generator.Backend
 {

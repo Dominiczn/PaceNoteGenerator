@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Pace_Note_Generator.Backend.Utils
+﻿namespace Pace_Note_Generator.Backend.Utils
 {
     public static class CornerThresholds
     {

@@ -1,6 +1,4 @@
 ﻿using Pace_Note_Generator.Backend.Database;
-using System.Configuration;
-using System.Data;
 using System.Windows;
 
 namespace Pace_Note_Generator

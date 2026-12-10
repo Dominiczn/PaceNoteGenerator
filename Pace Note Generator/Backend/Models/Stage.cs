@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Pace_Note_Generator.Backend.Models
+﻿namespace Pace_Note_Generator.Backend.Models
 {
     public class Stage
     {

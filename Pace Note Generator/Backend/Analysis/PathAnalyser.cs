@@ -191,7 +191,7 @@ namespace Pace_Note_Generator.Backend.Analysis
             return pacenote;
         }
 
-        //adds the first node the of next group to the group
+        //adds the first node of the next group to the group
         private List<Node> Add1ForwardsNodeToCorner(List<Node> corner, List<List<Node>> allCorners)
         {
             int cornerIndexInAllCorners = 0;
